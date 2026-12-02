@@ -321,7 +321,7 @@ UPDATE Project
     WHERE PlantNumber = 1;
 
 UPDATE Employee
-    SET PlantNumber = 0;
+    SET PlantNumber = 0
     WHERE PlantNumber = 1;
 
 DELETE FROM Plant 
