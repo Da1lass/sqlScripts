@@ -1,3 +1,20 @@
+/*
+-----------------------------------------------------------------------------
+Programmer’s Name: Dallas Sutton
+Course: CSCI 2020 Section Number: 001
+Creation Date: 11/30/2026 Date of Last Modification: 12/2/2026
+E-mail Address:suttoncr@etsu.edu
+-----------------------------------------------------------------------------
+Purpose -
+Semester Project 5
+-----------------------------------------------------------------------------
+Identifier dictionary -
+        Not Applicable
+-----------------------------------------------------------------------------
+Notes and Assumptions – 
+-----------------------------------------------------------------------------
+*/
+
 INSERT INTO Plant
     VALUES (1, 'Plant', 0, 0);
     
