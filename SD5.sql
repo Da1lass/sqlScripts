@@ -52,7 +52,7 @@ UPDATE Project
     WHERE PlantNumber = 1;
 
 UPDATE Employee
-    SET PlantNumber = 0;
+    SET PlantNumber = 0
     WHERE PlantNumber = 1;
 
 DELETE FROM Plant 
@@ -122,4 +122,36 @@ SELECT
     SUM(participation.AnnualCost) AS TOTAL_ANNUAL_COST
     FROM Participation Participation
     JOIN Hobby Hobby
-    ON hobby.DependentEmployeeNumber = participation.DependentEmployeeNumber;
+    ON participation.HobbyName = hobby.HobbyName
+    GROUP BY participation.AnnualCost, hobby.HobbyName
+    ORDER BY 
+        COUNT(participation.DependentEmployeeNumber) DESC, hobby.HobbyName ASC;
+
+CREATE VIEW employee_directory AS
+SELECT 
+    employee.EmployeeNumber AS Employee_ID,
+    employee.FirstName AS First_Name,
+    employee.LastName AS Last_Name,
+    employee.StreetLine1 AS StreetLine1,
+    employee.StreetLine2 AS StreetLine2,
+    employee.City,
+    employee.State,
+    employee.Postal,
+    plant.PlantName AS Plant_Name
+    FROM Employee Employee
+    LEFT JOIN Plant Plant
+    ON employee.PlantNumber = plant.PlantNumber;
+
+CREATE VIEW current_project_assignments AS
+SELECT 
+    employee.EmployeeNumber AS Employee_ID,
+    employee.FirstName AS First_Name,
+    employee.LastName AS Last_Name,
+    plant.PlantName AS Plant_Name,
+    project.ProjectName AS Project_Name,
+    project.Location
+    FROM Employee Employee
+    JOIN Plant Plant
+    ON employee.PlantNumber = plant.PlantNumber
+    JOIN Project Project
+    ON project.PlantNumber = plant.PlantNumber;
